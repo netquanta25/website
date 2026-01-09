@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TECH INNOVA'26 | IGCE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0a0f1f;
+  color:#fff;
+  line-height:1.6;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+  url("https://images.unsplash.com/photo-1535223289827-42f1e9919769") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:3.5rem;
+  color:#fdb731;
+}
+
+.hero h1 span{
+  color:#00e5ff;
+}
+
+.hero h2{
+  margin:10px 0;
+  font-weight:400;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 30px;
+  background:#fdb731;
+  color:#000;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* SECTION */
+section{
+  padding:60px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+section h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#fdb731;
+}
+
+/* ABOUT */
+.about p{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+}
+
+/* EVENTS */
+.event-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.card{
+  background:#11183a;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.card:hover{
+  background:#fdb731;
+  color:#000;
+}
+
+/* COORDINATORS */
+.coordinators{
+  background:#0e1535;
+}
+
+.coord-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  text-align:center;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  padding:20px;
+  text-align:center;
+  font-size:.9rem;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:1000;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#11183a;
+  padding:25px;
+  border-radius:12px;
+  width:90%;
+  max-width:400px;
+  text-align:center;
+  animation:zoomIn .3s ease;
+}
+
+.modal-content h2{
+  color:#fdb731;
+  margin-bottom:15px;
+}
+
+.close{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:24px;
+  cursor:pointer;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .hero h1{font-size:2.4rem;}
+  section{padding:40px 16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div>
+    <h3>Department of Computer Science & Engineering</h3>
+    <h1>TECH INNOVA<span>’26</span></h1>
+    <p>Indra Ganesan College of Engineering (Autonomous)</p>
+    <h2>📅 31 January 2026</h2>
+
+    <!-- GOOGLE FORM LINK -->
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSftOgGXO3uP0k_5S7dJnrybitNe4zePWhs0vpRvwTMiJkwWHw/viewform" target="_blank" class="btn">
+      Register Now
+    </a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about">
+  <h2>About the Symposium</h2>
+  <p>
+    TECH INNOVA’26 is a national-level technical symposium organized by the
+    Department of Computer Science and Engineering, IGCE, Trichy.
+  </p>
+</section>
+
+<!-- EVENTS -->
+<section class="events">
+  <h2>Technical Events</h2>
+  <div class="event-grid">
+    <div class="card" onclick="openModal('Paper Presentation','10:00 AM – 11:30 AM','Hall A')">Paper Presentation</div>
+    <div class="card" onclick="openModal('Project Expo','11:30 AM – 01:00 PM','Lab Block')">Project Expo</div>
+    <div class="card" onclick="openModal('Capture The Flag','02:00 PM – 03:00 PM','Lab 2')">Capture The Flag</div>
+    <div class="card" onclick="openModal('Bug Bounty','03:00 PM – 04:00 PM','Lab 1')">Bug Bounty</div>
+    <div class="card" onclick="openModal('App / Web Development','10:00 AM – 04:00 PM','Online')">App / Web Development</div>
+    <div class="card" onclick="openModal('Code Relay','01:00 PM – 02:00 PM','Lab 3')">Code Relay</div>
+  </div>
+
+  <h2 style="margin-top:50px;">Non-Technical Events</h2>
+  <div class="event-grid">
+    <div class="card" onclick="openModal('Tech Meme Creation','10:00 AM – 04:00 PM','Online')">Tech Meme Creation</div>
+    <div class="card" onclick="openModal('Creative Writing','11:00 AM – 12:30 PM','Room 204')">Creative Writing</div>
+    <div class="card" onclick="openModal('Reel / Short Video','10:00 AM – 04:00 PM','Online')">Reel / Short Video</div>
+    <div class="card" onclick="openModal('Gaming','02:00 PM – 04:00 PM','Seminar Hall')">Gaming</div>
+    <div class="card" onclick="openModal('Photography','10:00 AM – 04:00 PM','Campus')">Photography</div>
+    <div class="card" onclick="openModal('Treasure Hunt','01:30 PM – 03:30 PM','Campus')">Treasure Hunt</div>
+  </div>
+</section>
+
+<!-- COORDINATORS -->
+<section class="coordinators">
+  <h2>Co-ordinators</h2>
+
+  <div class="coord-grid">
+    <div>
+      <h3>Staff Co-ordinators</h3>
+      <p>Prof. J. Jenifer – 7373333444</p>
+      <p>Prof. T. Sugashini – 9840367260</p>
+      <p>Prof. N. Revathi – 7373448602</p>
+    </div>
+
+    <div>
+      <h3>Student Co-ordinators</h3>
+      <p>S. Ruban – 9597559378</p>
+      <p>R. Priya – 7339546534</p>
+      <p>S. Naseem – 9843291837</p>
+      <p>S. Viswa – 9363742404</p>
+      <p>N. M. Nissin – 7550242597</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🏆 Attractive prizes for best papers & projects</p>
+  <p>🍽 Food will be provided to participants</p>
+  <p>© 2026 TECH INNOVA | IGCE</p>
+</footer>
+
+<!-- MODAL -->
+<div id="eventModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="eventTitle"></h2>
+    <p><strong>Time:</strong> <span id="eventTime"></span></p>
+    <p><strong>Venue:</strong> <span id="eventVenue"></span></p>
+  </div>
+</div>
+
+<script>
+function openModal(title,time,venue){
+  document.getElementById("eventTitle").innerText = title;
+  document.getElementById("eventTime").innerText = time;
+  document.getElementById("eventVenue").innerText = venue;
+  document.getElementById("eventModal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("eventModal").style.display="none";
+}
+
+window.onclick = function(e){
+  if(e.target === document.getElementById("eventModal")){
+    closeModal();
+  }
+}
+</script>
+
+</body>
+</html>
